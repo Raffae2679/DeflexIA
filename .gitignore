@@ -1,0 +1,28 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Training artifacts and local data (the backend is a separate project)
+*.pkl
+*.joblib
+/data/
+/datasets/
+
+# Editor/OS files and temporary logs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

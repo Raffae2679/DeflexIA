@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#101216" name="theme-color"/>
+  <title>
+   Deflexão de Chamados de TI | TCC 2026
+  </title>
+  <meta content="Projeto de Engenharia da Computação: classificação automática de chamados de TI com Machine Learning e PLN." name="description"/>
+   <link href="style.css?v=7" rel="stylesheet"/>
+   <script defer="" src="script.js?v=3">
+   </script>
+   <script defer src="pipeline.js"></script>
+ </head>
+ <body>
+  <a class="skip" href="#main">
+   Pular para o conteúdo
+  </a>
+  <header class="top">
+   <div class="nav wrap">
+    <a class="brand" href="#inicio">
+     <span class="logo">
+      <svg aria-hidden="true" fill="none" height="36" viewbox="0 0 40 40" width="36">
+       <path d="M7 20h9m0 0 8-10h9M16 20l8 10h9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+       </path>
+       <circle cx="7" cy="20" fill="currentColor" r="3">
+       </circle>
+       <circle cx="33" cy="10" fill="currentColor" r="3">
+       </circle>
+       <circle cx="33" cy="30" fill="currentColor" r="3">
+       </circle>
+      </svg>
+     </span>
+     <span>
+      Deflex<span class="accent">AI</span>
+      <small>
+       Pesquisa em engenharia
+      </small>
+     </span>
+    </a>
+    <button aria-controls="links" aria-expanded="false" aria-label="Menu de navegação" class="menu" id="menu" type="button">
+     <svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="24">
+      <path d="M4 6h16M4 12h16M4 18h16">
+      </path>
+     </svg>
+    </button>
+    <nav id="links">
+     <a href="#projeto">
+      O projeto
+     </a>
+     <a href="#metodologia">
+      Metodologia
+     </a>
+     <a href="#resultados">
+      Resultados
+     </a>
+     <a href="#pipeline">
+      Como funciona
+     </a>
+     <a href="#conclusao">
+      Conclusão
+     </a>
+     <a class="nav-cta" href="#laboratorio">
+      Testar modelos
+     </a>
+    </nav>
+   </div>
+  </header>
+  <main id="main">
+   <section class="hero wrap" id="inicio">
+    <div class="hero-copy">
+     <div class="eyebrow">
+      Universidade Potiguar / Engenharia da Computação / 2026
+     </div>
+     <h1>
+      Modelo de Machine Learning para <span class="title-subject">deflexão de chamados de TI</span>
+     </h1>
+     <p class="lead">
+      Da descrição de um problema à classificação automática e ao autoatendimento. Uma abordagem baseada em Processamento de Linguagem Natural para o suporte técnico de Nível 0.
+     </p>
+     <div class="actions">
+      <a class="primary" href="#laboratorio">
+       Experimentar o modelo
+      </a>
+      <a class="secondary" href="#projeto">
+       Conhecer a pesquisa
+      </a>
+     </div>
+     <div class="authors">
+      Daniela Brito da Silva · Raffael Morais Dutra
+      <br/>
+      <span>
+       Orientação: Prof. Sidney Rodrigues · Universidade Potiguar
+      </span>
+     </div>
+    </div>
+    <div aria-label="Diagrama da arquitetura dos classificadores" class="hero-visual">
+     <div class="window-top">
+      <span>
+       Arquitetura do protótipo
+      </span>
+      <span class="figure-no">
+       Fig. 1
+      </span>
+     </div>
+     <div class="diagram">
+      <div class="diagram-label">
+       Texto do chamado
+      </div>
+      <div class="sample">
+       “Não consigo acessar minha conta.”
+      </div>
+      <div class="connector">
+       ↓
+      </div>
+      <div class="diagram-label">
+       Classificação em paralelo
+      </div>
+      <div class="split">
+       <div class="node">
+        <b>
+         Categoria
+        </b>
+        <small>
+         TF-IDF híbrido
+        </small>
+        <span>
+         LinearSVC · C = 0,25
+        </span>
+       </div>
+       <div class="node">
+        <b>
+         Urgência
+        </b>
+        <small>
+         TF-IDF palavras
+        </small>
+        <span>
+         LinearSVC · C = 1
+        </span>
+       </div>
+      </div>
+      <div class="connector">
+       ↓
+      </div>
+      <div class="output">
+       <span aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h4l4 7 4-7h4M12 12v7m-3-3 3 3 3-3"/></svg></span>
+       <div>
+        <b>
+         Motor de regras
+        </b>
+        <small>
+         Orientação ou encaminhamento
+        </small>
+       </div>
+      </div>
+      <p class="caption">
+       Dois classificadores independentes, uma camada de regras.
+      </p>
+     </div>
+    </div>
+   </section>
+   <div class="wrap stats">
+    <div>
+     <strong>
+      3.600
+     </strong>
+     <span>
+      Registros sintéticos
+     </span>
+    </div>
+    <div>
+     <strong>
+      71,11<span>%</span>
+     </strong>
+     <span>
+      Acurácia de categoria
+     </span>
+    </div>
+    <div>
+     <strong>
+      73,33<span>%</span>
+     </strong>
+     <span>
+      Acurácia no teste externo
+     </span>
+    </div>
+    <div>
+     <strong>
+      0,96
+      <span>
+       ms
+      </span>
+     </strong>
+     <span>
+      Inferência média dos pipelines
+     </span>
+    </div>
+   </div>
+   <section class="section wrap" id="projeto">
+    <div class="section-head">
+     <div class="eyebrow">
+      <span class="section-index" aria-hidden="true">01</span> Contexto
+     </div>
+     <h2>
+      Por que antecipar o atendimento?
+     </h2>
+     <p>
+      Chamados repetitivos consomem tempo das equipes de TI. O projeto investiga como a classificação automática pode auxiliar a triagem e a tentativa de resolução antes do encaminhamento ao suporte humano.
+     </p>
+    </div>
+    <div class="grid3">
+     <article class="card">
+      <h3>
+       O problema
+      </h3>
+      <p>
+       Descrições curtas e pouco estruturadas tornam a triagem manual demorada. Demandas simples podem disputar recursos com incidentes mais complexos.
+      </p>
+     </article>
+     <article class="card">
+      <h3>
+       A proposta
+      </h3>
+      <p>
+       Dois classificadores supervisionados interpretam o texto. Uma camada de regras oferece orientações de troubleshooting ou simula um encaminhamento.
+      </p>
+     </article>
+     <article class="card">
+      <h3>
+       Shift-Left
+      </h3>
+      <p>
+       Deslocar a tentativa de resolução para o primeiro ponto de contato: o Nível 0, com autoatendimento. Quando necessário, encaminhar ao suporte técnico.
+      </p>
+     </article>
+    </div>
+    <div class="callout">
+     <b>
+      Questão de pesquisa
+     </b>
+     <p>
+      De que forma o uso de Machine Learning e PLN pode auxiliar na classificação automática e na deflexão de chamados de TI no Nível 0?
+     </p>
+    </div>
+   </section>
+   <section class="section wrap" id="metodologia">
+    <div class="section-head">
+     <div class="eyebrow">
+      <span class="section-index" aria-hidden="true">02</span> Metodologia
+     </div>
+     <h2>
+      Como o modelo aprende
+     </h2>
+     <p>
+      Uma base sintética em português, dois pipelines independentes e avaliação com separação por famílias de descrições.
+     </p>
+    </div>
+    <div class="grid2">
+     <article class="card">
+      <div class="tag">
+       Base de dados
+      </div>
+      <h3>
+       3.600 registros, 90 famílias
+      </h3>
+      <p>
+       Seis categorias equilibradas, com 600 registros cada. Cada família contém 40 variações de uma descrição. Os dados sintéticos evitam expor registros reais de usuários.
+      </p>
+      <div class="stack">
+       <div class="train">
+        80% treino
+       </div>
+       <div class="test">
+        20% teste
+       </div>
+      </div>
+      <div class="between caption">
+       <span>
+        2.880 registros · 72 famílias
+       </span>
+       <span>
+        720 · 18 famílias
+       </span>
+      </div>
+      <p class="caption">
+       As mesmas famílias e textos normalizados não aparecem nos dois conjuntos.
+      </p>
+     </article>
+     <article class="card">
+      <div class="tag">
+       Validação cruzada
+      </div>
+      <h3>
+       5 folds · 9 combinações
+      </h3>
+      <p>
+       StratifiedGroupKFold mantém as famílias juntas durante a validação cruzada. GridSearchCV compara três representações e três valores de C (0,25; 1; 4) apenas no treinamento.
+      </p>
+      <div class="folds">
+       <span>
+        1
+       </span>
+       <span>
+        2
+       </span>
+       <span>
+        3
+       </span>
+       <span>
+        4
+       </span>
+       <span>
+        5
+       </span>
+      </div>
+      <p class="caption">
+       Melhor configuração de categoria: híbrido, C = 0,25. O teste reservado não participa da escolha.
+      </p>
+     </article>
+    </div>
+    <div class="grid2 models">
+     <article class="card">
+      <div class="tag">
+       Modelo 1
+      </div>
+      <h3>
+       Classificação de categoria
+      </h3>
+      <p>
+       TF-IDF pondera os termos e fragmentos conforme sua frequência e raridade no conjunto. FeatureUnion concatena as duas representações para alimentar o LinearSVC.
+      </p>
+      <div class="mini-flow">
+       <span>
+        Palavras
+        <br/>
+        <small>
+         1–2 grams
+        </small>
+       </span>
+       <span>
+        +
+       </span>
+       <span>
+        Caracteres
+        <br/>
+        <small>
+         3–5 grams
+        </small>
+       </span>
+       <span>
+        →
+       </span>
+       <span>
+        LinearSVC
+        <br/>
+        <small>
+         C = 0,25
+        </small>
+       </span>
+      </div>
+      <div class="chips">
+       <span>
+        Acesso à conta
+       </span>
+       <span>
+        Conectividade
+       </span>
+       <span>
+        Hardware PC
+       </span>
+       <span>
+        Hardware periférico
+       </span>
+       <span>
+        Saudação
+       </span>
+       <span>
+        Agradecimento
+       </span>
+      </div>
+     </article>
+     <article class="card">
+      <div class="tag">
+       Modelo 2
+      </div>
+      <h3>
+       Classificação de urgência
+      </h3>
+      <p>
+       TF-IDF de palavras (1–2 grams) e LinearSVC (C = 1). A urgência é estimada a partir das expressões de impacto na descrição.
+      </p>
+      <div class="urg-list">
+       <div>
+        <b class="urg baixa">
+         Baixa
+        </b>
+        <span>
+         Inconveniente
+        </span>
+       </div>
+       <div>
+        <b class="urg media">
+         Média
+        </b>
+        <span>
+         Impacto parcial
+        </span>
+       </div>
+       <div>
+        <b class="urg alta">
+         Alta
+        </b>
+        <span>
+         Usuário impedido de trabalhar
+        </span>
+       </div>
+       <div>
+        <b class="urg urgente">
+         Urgente
+        </b>
+        <span>
+         Interrupção crítica/coletiva
+        </span>
+       </div>
+      </div>
+      <p class="caption">
+       Saudações e agradecimentos recebem rótulo baixo por compatibilidade com a API.
+      </p>
+     </article>
+    </div>
+    <details class="card">
+     <summary>
+      Entenda os conceitos técnicos
+     </summary>
+     <div class="details">
+      <p>
+       <b>
+        N-gramas:
+       </b>
+       sequências de palavras ou caracteres. Por exemplo, “não liga” é um bigrama de palavras; “lig” é um trigrama de caracteres.
+      </p>
+      <p>
+       <b>
+        TF-IDF:
+       </b>
+       transforma textos em vetores numéricos, atribuindo pesos conforme a frequência de um termo e sua raridade nos documentos.
+      </p>
+      <p>
+       <b>
+        LinearSVC:
+       </b>
+       aprende fronteiras lineares para separar classes no espaço vetorial. A estratégia One-vs-Rest treina uma decisão por classe contra as demais.
+      </p>
+      <p>
+       <b>
+        FeatureUnion:
+       </b>
+       combina as colunas das representações de palavras e caracteres. O vocabulário e os pesos IDF são ajustados dentro do treinamento, evitando vazamento do teste.
+      </p>
+     </div>
+    </details>
+   </section>
+   <section class="section wrap" id="resultados">
+    <div class="section-head">
+     <div class="eyebrow">
+      <span class="section-index" aria-hidden="true">03</span> Resultados experimentais
+     </div>
+     <h2>
+      O que os testes demonstraram
+     </h2>
+     <p>
+      A otimização híbrida melhorou a classificação de categorias tanto no teste reservado quanto no teste externo sintético.
+     </p>
+    </div>
+    <div class="grid2">
+     <article class="card">
+      <h3>
+       Acurácia de categoria
+      </h3>
+      <div class="legend">
+       <span>
+        <i class="old">
+        </i>
+        Original
+       </span>
+       <span>
+        <i class="new">
+        </i>
+        Híbrido
+       </span>
+      </div>
+      <div class="bar-group">
+       <b>
+        Teste por famílias · 720 registros
+       </b>
+       <div class="bar">
+        <div aria-hidden="true" class="bar-track">
+         <span class="old" style="--w:67.78%">
+         </span>
+        </div>
+        <b>
+         67,78%
+        </b>
+       </div>
+       <div class="bar">
+        <div aria-hidden="true" class="bar-track">
+         <span class="new" style="--w:71.11%">
+         </span>
+        </div>
+        <b>
+         71,11%
+        </b>
+       </div>
+       <p class="caption">
+        +3,33 pontos percentuais · 512 acertos
+       </p>
+      </div>
+      <div class="bar-group">
+       <b>
+        Teste externo · 120 frases
+       </b>
+       <div class="bar">
+        <div aria-hidden="true" class="bar-track">
+         <span class="old" style="--w:65%">
+         </span>
+        </div>
+        <b>
+         65,00%
+        </b>
+       </div>
+       <div class="bar">
+        <div aria-hidden="true" class="bar-track">
+         <span class="new" style="--w:73.33%">
+         </span>
+        </div>
+        <b>
+         73,33%
+        </b>
+       </div>
+       <p class="caption">
+        +8,33 pontos percentuais · 88 acertos
+       </p>
+      </div>
+     </article>
+     <article class="card">
+      <h3>
+       Classificador de urgência
+      </h3>
+      <div class="big">
+       100<small>%</small>
+      </div>
+      <p>
+       720 de 720 registros classificados corretamente no teste sintético. Também atingiu 100% nos 480 registros técnicos.
+      </p>
+      <div class="note">
+       <b>
+        Uma limitação importante
+       </b>
+       <p>
+        O modelo reutiliza padrões de impacto presentes na geração sintética. No teste manual “Meu computador não liga e precisa ser urgente”, a urgência prevista foi baixa. O resultado não comprova generalização em produção.
+       </p>
+      </div>
+     </article>
+    </div>
+    <article class="card table-card">
+     <div class="between">
+      <h3>
+       Desempenho por categoria
+      </h3>
+      <span class="tag">
+       F1 macro: 70,13%
+      </span>
+     </div>
+     <div aria-label="Tabela de desempenho por categoria" class="table-scroll" role="region" tabindex="0">
+      <table>
+       <thead>
+        <tr>
+         <th scope="col">
+          Categoria
+         </th>
+         <th scope="col">
+          Precisão
+         </th>
+         <th scope="col">
+          Recall
+         </th>
+         <th scope="col">
+          F1-Score
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <th scope="row">
+          Acesso à conta
+         </th>
+         <td>
+          99,15%
+         </td>
+         <td>
+          96,67%
+         </td>
+         <td>
+          97,89%
+         </td>
+        </tr>
+        <tr>
+         <th scope="row">
+          Agradecimento
+         </th>
+         <td>
+          100,00%
+         </td>
+         <td>
+          77,50%
+         </td>
+         <td>
+          87,32%
+         </td>
+        </tr>
+        <tr>
+         <th scope="row">
+          Conectividade
+         </th>
+         <td>
+          46,19%
+         </td>
+         <td>
+          85,83%
+         </td>
+         <td>
+          60,06%
+         </td>
+        </tr>
+        <tr>
+         <th scope="row">
+          Hardware — computador
+         </th>
+         <td>
+          85,11%
+         </td>
+         <td>
+          33,33%
+         </td>
+         <td>
+          47,90%
+         </td>
+        </tr>
+        <tr>
+         <th scope="row">
+          Hardware — periférico
+         </th>
+         <td>
+          42,55%
+         </td>
+         <td>
+          33,33%
+         </td>
+         <td>
+          37,38%
+         </td>
+        </tr>
+        <tr>
+         <th scope="row">
+          Saudação
+         </th>
+         <td>
+          82,19%
+         </td>
+         <td>
+          100,00%
+         </td>
+         <td>
+          90,23%
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+     <p class="caption">
+      120 exemplos por categoria no teste reservado. Recall de hardware é o principal ponto de melhoria.
+     </p>
+    </article>
+   </section>
+    <section class="section wrap" id="pipeline" aria-labelledby="pipeline-title">
+     <div class="section-head">
+      <div class="eyebrow">
+       <span class="section-index" aria-hidden="true">04</span> Pipeline em ação
+      </div>
+      <h2 id="pipeline-title">Da linguagem natural à solução</h2>
+      <p>Acompanhe uma mensagem, palavra por palavra, até a primeira orientação de suporte. Explore onde o modelo classifica e onde o atendimento Nível 0 decide o que fazer.</p>
+     </div>
+
+     <div class="pipeline-console">
+      <div class="window-top pipeline-top">
+       <span>Da mensagem ao atendimento</span>
+       <span class="pipeline-mode">Simulação didática</span>
+      </div>
+      <div class="pipeline-toolbar" data-pipeline-controls hidden>
+       <div class="pipeline-controls" role="group" aria-label="Controles da demonstração">
+        <button class="primary" type="button" data-pipeline-action="play">Iniciar</button>
+        <button class="secondary" type="button" data-pipeline-action="previous">Anterior</button>
+        <button class="secondary" type="button" data-pipeline-action="next">Próxima</button>
+        <button class="text-btn" type="button" data-pipeline-action="reset">Reiniciar</button>
+       </div>
+       <p class="caption pipeline-position" role="status" data-pipeline-position></p>
+      </div>
+
+      <div class="pipeline-body">
+       <ol class="pipeline-rail" role="list" aria-label="Etapas do pipeline" data-pipeline-rail hidden>
+        <li><button type="button" aria-controls="pipeline-input"><span class="pipeline-step-no" aria-hidden="true">01</span> <span class="pipeline-step-label">Mensagem</span></button></li>
+        <li><button type="button" aria-controls="pipeline-vector"><span class="pipeline-step-no" aria-hidden="true">02</span> <span class="pipeline-step-label">Vetorização</span></button></li>
+        <li><button type="button" aria-controls="pipeline-classifier"><span class="pipeline-step-no" aria-hidden="true">03</span> <span class="pipeline-step-label">Classificação</span></button></li>
+        <li><button type="button" aria-controls="pipeline-return"><span class="pipeline-step-no" aria-hidden="true">04</span> <span class="pipeline-step-label">Retorno</span></button></li>
+        <li><button type="button" aria-controls="pipeline-decision"><span class="pipeline-step-no" aria-hidden="true">05</span> <span class="pipeline-step-label">Decisão N0</span></button></li>
+        <li><button type="button" aria-controls="pipeline-response"><span class="pipeline-step-no" aria-hidden="true">06</span> <span class="pipeline-step-label">Resposta</span></button></li>
+       </ol>
+
+       <div class="pipeline-scenes">
+        <div class="pipeline-scene" id="pipeline-input" data-duration="2450">
+         <h3>Uma pessoa descreve o problema</h3>
+         <p>O atendimento começa com uma frase comum, sem formulários ou códigos técnicos.</p>
+         <div class="pipeline-chat">
+          <div class="pipeline-chat-label"><span>Entrada</span><span>Texto em português</span></div>
+          <div class="message user">
+           <span class="avatar" aria-hidden="true">EU</span>
+           <div class="bubble" data-pipeline-type="55">Meu computador não liga.</div>
+          </div>
+         </div>
+         <p class="caption">A mensagem segue como texto para os dois classificadores: categoria e urgência.</p>
+        </div>
+
+        <div class="pipeline-scene" id="pipeline-vector" data-duration="5500">
+         <h3>O texto vira uma lista de números</h3>
+         <p>Neste recorte, as palavras aparecem em minúsculas e sem o ponto final. O exemplo mantém a palavra “não”.</p>
+         <div class="pipeline-feature-grid">
+          <div class="pipeline-features">
+           <div data-reveal-at="300">
+            <h4>Uma palavra <small>Unigramas</small></h4>
+            <ul class="pipeline-tokens" role="list"><li>meu</li><li>computador</li><li>não</li><li>liga</li></ul>
+           </div>
+           <div data-reveal-at="900">
+            <h4>Duas palavras <small>Bigramas</small></h4>
+            <ul class="pipeline-tokens" role="list"><li>meu computador</li><li>computador não</li><li>não liga</li></ul>
+           </div>
+           <div data-reveal-at="1500">
+            <h4>Fragmentos <small>3–5 caracteres</small></h4>
+            <ul class="pipeline-tokens" role="list"><li>lig</li><li>liga</li><li>compu</li></ul>
+           </div>
+          </div>
+          <figure class="pipeline-figure pipeline-vector" data-reveal-at="2200">
+           <figcaption>Vetor TF-IDF <small>Recorte ilustrativo</small></figcaption>
+           <ul class="pipeline-weights" aria-label="Barras de pesos didáticos, sem valores medidos no modelo">
+            <li><code>computador</code><span aria-hidden="true"><i class="pipeline-weight-computer"></i></span></li>
+            <li><code>não liga</code><span aria-hidden="true"><i class="pipeline-weight-phrase"></i></span></li>
+            <li><code>lig</code><span aria-hidden="true"><i class="pipeline-weight-fragment"></i></span></li>
+            <li><code>senha</code><span class="pipeline-zero">0</span></li>
+           </ul>
+           <p class="caption">O peso depende da frequência do termo e de quão comum ele é na base de treino. Peso não é probabilidade de uma classe.</p>
+          </figure>
+         </div>
+         <p class="caption" data-reveal-at="2900">O <code>FeatureUnion</code> junta os vetores de palavras e de caracteres para classificar a categoria. O ramo de urgência usa apenas palavras.</p>
+        </div>
+
+        <div class="pipeline-scene" id="pipeline-classifier" data-duration="5100">
+         <h3>O LinearSVC escolhe uma categoria</h3>
+         <p>O vetor chega ao classificador. Para cada categoria, ele aprendeu uma fronteira linear que a separa das demais.</p>
+         <div class="pipeline-feature-grid">
+          <figure class="pipeline-figure pipeline-plot" data-reveal-at="450">
+           <figcaption>Hardware — computador × demais classes</figcaption>
+           <svg viewBox="0 0 320 160" aria-hidden="true" focusable="false">
+            <path class="pipeline-plot-grid" d="M18 30H302M18 62H302M18 94H302M18 126H302M54 18V142M106 18V142M158 18V142M210 18V142M262 18V142"/>
+            <path class="pipeline-plot-boundary" d="M103 142L212 18"/>
+            <g class="pipeline-plot-other">
+             <circle cx="62" cy="90" r="3"/><circle cx="86" cy="58" r="3"/><circle cx="99" cy="107" r="3"/><circle cx="132" cy="84" r="3"/><circle cx="147" cy="49" r="3"/>
+            </g>
+            <g class="pipeline-plot-target" fill="none">
+             <rect x="184" y="105" width="6" height="6"/><rect x="225" y="112" width="6" height="6"/><rect x="216" y="52" width="6" height="6"/><rect x="275" y="84" width="6" height="6"/>
+            </g>
+            <g class="pipeline-plot-arrival" data-reveal-at="1400">
+             <path d="M18 132H126L205 86" fill="none"/>
+             <circle cx="205" cy="86" r="8"/>
+             <circle cx="205" cy="86" r="2"/>
+            </g>
+           </svg>
+           <p class="caption">Esquema 2D de um espaço multidimensional. Os quadrados ilustram Hardware — computador e os círculos, as demais classes. O ponto em destaque representa a mensagem de exemplo.</p>
+          </figure>
+          <div class="pipeline-categories" data-reveal-at="1950">
+           <h4>Categorias do projeto</h4>
+           <ul role="list">
+            <li class="pipeline-category-target" data-reveal-at="2600">Hardware — computador <strong>Resultado esperado</strong></li>
+            <li>Hardware — periférico</li>
+            <li>Conectividade</li>
+            <li>Acesso à conta</li>
+            <li>Saudação</li>
+            <li>Agradecimento</li>
+           </ul>
+          </div>
+         </div>
+        </div>
+
+        <div class="pipeline-scene" id="pipeline-return" data-duration="3750">
+         <h3>A classificação vira uma resposta estruturada</h3>
+         <p>A categoria é devolvida como dado. A intenção abaixo explica o exemplo em linguagem comum.</p>
+         <dl class="pipeline-intent" data-reveal-at="300">
+          <div><dt>Intenção do exemplo</dt><dd>Computador não liga</dd></div>
+          <div><dt>Categoria esperada</dt><dd>Hardware — computador</dd></div>
+         </dl>
+         <figure class="pipeline-figure pipeline-json" data-reveal-at="1000">
+          <figcaption>Trecho JSON <small>Exemplo, sem consulta à API</small></figcaption>
+          <pre translate="no"><code>{
+  "ia_analise": {
+    "categoria": "hardware_pc"
+  }
+}</code></pre>
+         </figure>
+         <p class="caption">O LinearSVC não fornece probabilidades diretamente. O JSON acima mostra somente o campo de categoria.</p>
+        </div>
+
+        <div class="pipeline-scene" id="pipeline-decision" data-duration="3950">
+         <h3>O atendimento N0 escolhe um procedimento</h3>
+         <p>O modelo fornece a categoria. A partir dela, o motor de regras seleciona o roteiro de verificação.</p>
+         <div class="pipeline-tree">
+          <p class="pipeline-tree-root">Hardware — computador <span>Procedimento de alimentação</span></p>
+          <ol class="pipeline-checks" aria-label="Sequência de verificações">
+           <li data-reveal-at="600">Verificar a alimentação elétrica</li>
+           <li data-reveal-at="1150">Conferir a conexão do cabo de energia</li>
+           <li data-reveal-at="1700">Observar sinais de funcionamento</li>
+          </ol>
+          <div class="pipeline-branches" data-reveal-at="2200">
+           <p class="pipeline-static-branches">Problema resolvido? <strong>Sim:</strong> finalizar no N0. <strong>Não:</strong> escalonar para N1.</p>
+           <fieldset data-pipeline-branches hidden>
+            <legend>Problema resolvido?</legend>
+            <div class="pipeline-outcomes">
+             <label><input type="radio" name="pipeline-outcome" value="n0"> <span><b>Sim</b> Finalizar atendimento N0</span></label>
+             <label><input type="radio" name="pipeline-outcome" value="n1"> <span><b>Não</b> Escalonar para N1</span></label>
+            </div>
+           </fieldset>
+          </div>
+         </div>
+        </div>
+
+        <div class="pipeline-scene" id="pipeline-response" data-duration="5850">
+         <h3>A orientação chega a quem pediu ajuda</h3>
+         <p>O assistente transforma o primeiro passo do roteiro em uma instrução prática.</p>
+         <div class="pipeline-chat">
+          <div class="pipeline-chat-label"><span>Resposta</span><span>Assistente Nível 0</span></div>
+          <div class="message bot">
+           <span class="avatar" aria-hidden="true">IA</span>
+           <div class="bubble" data-pipeline-type="21">Entendi! Vamos verificar a alimentação elétrica do seu computador. Primeiro, confira se o cabo de energia está corretamente conectado.</div>
+          </div>
+         </div>
+         <div class="pipeline-resolution" data-reveal-at="5000">
+          <p data-pipeline-outcome="none"><strong>Quando o N0 resolve:</strong> o atendimento pode terminar sem abrir um chamado para a equipe de TI. Se o problema persistir, o N1 assume.</p>
+          <p data-pipeline-outcome="n0" hidden><strong>Desfecho selecionado: resolvido no N0.</strong> Neste cenário, a orientação evita a abertura de um chamado para a equipe de TI.</p>
+          <p data-pipeline-outcome="n1" hidden><strong>Desfecho selecionado: encaminhado ao N1.</strong> Como o problema persiste, o suporte humano dá continuidade. Nenhum chamado real é aberto nesta demonstração.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+
+      <details class="pipeline-try" data-pipeline-try hidden>
+       <summary>Experimentar com outra mensagem</summary>
+       <form class="pipeline-preview">
+        <div>
+         <label for="pipeline-message">Descrição do problema</label>
+         <textarea id="pipeline-message" name="descricao" rows="2" maxlength="2000" autocomplete="off" required placeholder="Ex.: Minha internet caiu…"></textarea>
+        </div>
+        <button class="secondary" type="submit">Ver termos</button>
+       </form>
+       <p class="caption">A prévia é local e mostra apenas a separação em palavras. Para uma classificação pela API, use o laboratório. Não inclua senhas nem dados pessoais.</p>
+       <p class="pipeline-preview-status caption" role="status" data-preview-status></p>
+       <div class="pipeline-preview-result" data-preview-result hidden>
+        <div>
+         <h4>Unigramas</h4>
+         <ul class="pipeline-tokens" role="list" data-preview-words></ul>
+         <h4>Bigramas</h4>
+         <ul class="pipeline-tokens" role="list" data-preview-pairs></ul>
+         <p class="caption" data-preview-no-pairs hidden>São necessários dois termos para formar um bigrama.</p>
+        </div>
+        <button class="secondary" type="button" data-preview-transfer>Preencher no laboratório</button>
+       </div>
+      </details>
+      <noscript><p class="pipeline-noscript caption">As seis etapas estão disponíveis em formato de leitura. Para usar os controles da demonstração, ative o JavaScript.</p></noscript>
+     </div>
+    </section>
+    <section class="section wrap" id="laboratorio">
+    <div class="section-head">
+     <div class="eyebrow">
+       <span class="section-index" aria-hidden="true">05</span> Demonstração interativa
+     </div>
+     <h2>
+      Teste os classificadores
+     </h2>
+     <p>
+      Descreva um incidente ou selecione um exemplo. A interface consulta a API Flask e apresenta a resposta real do protótipo, sem simular previsões no navegador.
+     </p>
+    </div>
+    <div class="lab">
+     <div class="lab-head">
+      <div>
+       <span class="tag">
+        Laboratório de testes
+       </span>
+       <h3>
+        Assistente de suporte Nível 0
+       </h3>
+      </div>
+      <div class="status" id="status" role="status">
+       <span>
+       </span>
+       <span>
+        API não testada
+       </span>
+      </div>
+     </div>
+     <details class="settings" id="settings">
+      <summary>
+       Configurar conexão com a API
+      </summary>
+      <form id="apiForm">
+       <label for="endpoint">
+        Endpoint Flask
+       </label>
+       <div class="input-row">
+        <input autocomplete="url" id="endpoint" inputmode="url" placeholder="http://127.0.0.1:5000/api/classificar" required="" spellcheck="false" type="text"/>
+        <button class="secondary" type="submit">
+         Salvar
+        </button>
+       </div>
+       <p class="caption">
+        Informe a URL base ou a rota completa. Use HTTPS para uma página hospedada em HTTPS. A configuração fica neste navegador.
+       </p>
+      </form>
+     </details>
+     <div class="lab-grid">
+      <div class="chat-panel">
+       <div class="chat-top">
+        <div>
+         <b>
+          Conversa
+         </b>
+         <small>
+          Protótipo experimental
+         </small>
+        </div>
+        <button class="text-btn" id="reset" type="button">
+         Limpar conversa
+        </button>
+       </div>
+       <div aria-label="Mensagens do assistente" aria-live="polite" class="messages" id="messages" role="log">
+       </div>
+       <div class="example-area" id="examples">
+        <span class="caption">
+         Testar uma descrição pronta
+        </span>
+        <div class="chips">
+         <button data-example="Não consigo acessar minha conta, minha senha expirou." type="button">
+          Senha expirada
+         </button>
+         <button data-example="Meu computador não liga e precisa ser urgente" type="button">
+          Computador não liga
+         </button>
+         <button data-example="A internet caiu em todo o setor e ninguém consegue trabalhar." type="button">
+          Sem internet
+         </button>
+         <button data-example="Meu teclado parou de funcionar." type="button">
+          Periférico
+         </button>
+         <button data-example="Bom dia, tudo bem?" type="button">
+          Saudação
+         </button>
+         <button data-example="Muito obrigado pela ajuda!" type="button">
+          Agradecimento
+         </button>
+        </div>
+       </div>
+       <form class="chat-form" id="chatForm">
+        <label class="sr-only" for="message">
+         Descrição do chamado
+        </label>
+        <textarea id="message" maxlength="2000" placeholder="Ex.: Não consigo acessar minha conta." required="" rows="2"></textarea>
+        <button aria-label="Enviar mensagem" class="primary" id="send" type="submit">
+         Enviar
+        </button>
+       </form>
+       <p class="privacy caption">
+        Não informe senhas, dados pessoais ou informações corporativas reais.
+       </p>
+      </div>
+      <aside class="inspector">
+       <div class="tag">
+        Dados da API
+       </div>
+       <h3>
+        Resultado da inferência
+       </h3>
+       <div class="inspect-field">
+        <span>
+         Categoria prevista
+        </span>
+        <strong id="category">
+         —
+        </strong>
+        <small id="categoryRaw">
+         Aguardando mensagem
+        </small>
+       </div>
+       <div class="inspect-field">
+        <span>
+         Urgência prevista
+        </span>
+        <strong id="urgency">
+         —
+        </strong>
+        <small id="urgencyRaw">
+         Aguardando mensagem
+        </small>
+       </div>
+       <div class="inspect-field">
+        <span>
+         Tempo de resposta HTTP
+        </span>
+        <strong id="latency">
+         —
+        </strong>
+        <small>
+         Inclui rede e servidor; não é a latência isolada do modelo.
+        </small>
+       </div>
+       <div class="json-head">
+        <span>
+         Resposta JSON
+        </span>
+        <button class="text-btn" disabled="" id="copy" type="button">
+         Copiar
+        </button>
+       </div>
+       <pre id="json">// Aguardando resposta da API</pre>
+       <p class="caption">
+        Ações como envio de link e abertura de chamados são simuladas pelo protótipo. Não há integração real com sistemas de produção.
+       </p>
+      </aside>
+     </div>
+    </div>
+   </section>
+   <section class="section wrap" id="conclusao">
+    <div class="section-head">
+     <div class="eyebrow">
+       <span class="section-index" aria-hidden="true">06</span> Conclusão
+     </div>
+     <h2>
+      Da viabilidade técnica à validação real
+     </h2>
+     <p>
+      Os resultados indicam potencial para auxiliar a triagem e o autoatendimento. A taxa real de deflexão ainda não foi medida.
+     </p>
+    </div>
+    <div class="grid2">
+     <article class="card">
+      <h3>
+       Próximos passos
+      </h3>
+      <p>
+       Ampliar a base com descrições reais anonimizadas, melhorar a diferenciação de classes de hardware, diversificar expressões de impacto e testar o desempenho em um ambiente real.
+      </p>
+     </article>
+     <article class="card">
+      <h3>
+       Indicadores futuros
+      </h3>
+      <p>
+       Medir taxa de resolução no Nível 0, taxa de encaminhamento, tempo médio de resolução (MTTR) e satisfação dos usuários. Esses indicadores não foram comprovados pelos testes atuais.
+      </p>
+     </article>
+    </div>
+    <details class="card">
+     <summary>
+      Materiais de origem
+     </summary>
+     <div class="details">
+      <p>
+       Trabalho de conclusão de curso:
+       <i>
+        Modelo de Machine Learning para Deflexão de Chamados de TI
+       </i>
+       , versão final revisada (2026).
+      </p>
+      <p>
+       Notebook experimental:
+       <code>
+        Testes_Modelo.ipynb
+       </code>
+       . Apresentação da defesa:
+       <code>
+        APRESENTAÇÃO TCC_20261207_172323_0000.pptx
+       </code>
+       e slides de defesa.
+      </p>
+      <p>
+       Autores: Daniela Brito da Silva e Raffael Morais Dutra. Orientador: Sidney Rodrigues. Engenharia da Computação, Universidade Potiguar.
+      </p>
+     </div>
+    </details>
+   </section>
+  </main>
+  <footer>
+   <div class="wrap between">
+    <div>
+     <b>
+      DeflexAI
+     </b>
+     <p>
+      Projeto acadêmico · Engenharia da Computação · 2026
+     </p>
+    </div>
+    <a href="#inicio">
+     Voltar ao topo ↑
+    </a>
+   </div>
+  </footer>
+ </body>
+</html>
